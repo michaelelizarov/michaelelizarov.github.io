@@ -1,0 +1,51 @@
+# Site settings
+title: Michael Elizarov
+email: michaelelizarov15@gmail.com
+description: >-
+  SIEM Engineer | Detection Engineer | Threat Hunter | CTI Analyst | Incident Responder | Instructor
+baseurl: "" # the subpath of your site, e.g. /blog
+url: "https://michaelelizarov.github.io" # the base hostname & protocol for your site
+github_username: michaelelizarov
+linkedin_username: michael-elizarov
+youtube_username: "@DataDevOps"
+
+# Build settings
+markdown: kramdown
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# Collections
+collections:
+  posts:
+    output: true
+    permalink: /blog/:year/:month/:day/:title/
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "Michael Elizarov"
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+
+# Exclude from processing
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - README.md
+
+# Include additional folders
+include:
+  - MVP

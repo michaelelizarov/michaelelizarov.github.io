@@ -1,0 +1,51 @@
+---
+layout: default
+title: Blog
+---
+
+<div class="page-header-image">
+    <img src="{{ '/assets/images/blog-header.png' | relative_url }}" alt="Cybersecurity Blog" class="header-banner">
+    <div class="header-overlay"></div>
+</div>
+
+<h1>Blog</h1>
+
+<p>Welcome to my blog! Here I share insights on detection engineering, threat hunting, SIEM platforms, and cybersecurity best practices. From technical deep-dives to practical tutorials, these posts reflect my experiences working in security operations and detection development.</p>
+
+{% if site.posts.size > 0 %}
+<div class="blog-list">
+    {% for post in site.posts %}
+    <article class="blog-post-preview">
+        {% if post.image %}
+        <div class="post-thumbnail">
+            <a href="{{ post.url | relative_url }}">
+                <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
+            </a>
+        </div>
+        {% endif %}
+        <div class="post-text-content">
+        <h2 class="post-title">
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </h2>
+        <div class="post-meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">
+                {{ post.date | date: "%B %d, %Y" }}
+            </time>
+            {% if post.author %}
+            <span class="post-author">by {{ post.author }}</span>
+            {% endif %}
+        </div>
+        <div class="post-excerpt">
+            {{ post.excerpt | strip_html | truncatewords: 50 }}
+        </div>
+        <a href="{{ post.url | relative_url }}" class="read-more">Read more →</a>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="no-posts">
+    <p>No blog posts yet. Check back soon for content on detection engineering, threat hunting, and SIEM best practices!</p>
+</div>
+{% endif %}
+

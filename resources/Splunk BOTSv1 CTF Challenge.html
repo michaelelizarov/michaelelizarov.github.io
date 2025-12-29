@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOC Analyst Training Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            border-bottom: 2px solid #00ff88;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+        }
+
+        .score-board {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            border-radius: 10px;
+            padding: 15px 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            z-index: 1000;
+        }
+
+        .score-board .score {
+            color: #00ff88;
+            font-size: 1.3rem;
+        }
+
+        .welcome-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .scenarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .scenario-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 0;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ff88;
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.2);
+        }
+
+        .scenario-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+            transition: left 0.5s;
+            z-index: 1;
+        }
+
+        .scenario-card:hover::before {
+            left: 100%;
+        }
+
+        .scenario-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px 15px 0 0;
+            opacity: 0.9;
+        }
+
+        .scenario-content {
+            padding: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .scenario-title {
+            font-size: 1.5rem;
+            color: #00ff88;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .scenario-icon {
+            font-size: 2rem;
+        }
+
+        .scenario-description {
+            color: #c0c0c0;
+            margin-bottom: 20px;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .difficulty-critical {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff4444;
+            border: 1px solid #ff4444;
+        }
+
+        .difficulty-high {
+            background: rgba(255, 165, 0, 0.2);
+            color: #ffaa44;
+            border: 1px solid #ffaa44;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #00ff88, #00cc66);
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .scenario-intro {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            border-left: 4px solid #00ff88;
+        }
+
+        .scenario-intro h2 {
+            color: #00ff88;
+            margin-bottom: 20px;
+        }
+
+        .scenario-intro p {
+            margin-bottom: 15px;
+            color: #c0c0c0;
+            line-height: 1.7;
+        }
+
+        .question-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .question-number {
+            background: linear-gradient(45deg, #00ff88, #00cc66);
+            color: #000;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .question-progress {
+            color: #a0a0a0;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .answer-feedback {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .feedback-correct {
+            background: rgba(0, 255, 0, 0.2);
+            border: 1px solid #00ff00;
+            color: #00ff88;
+        }
+
+        .feedback-incorrect {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid #ff0000;
+            color: #ff4444;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .splunk-links {
+            background: rgba(0, 100, 200, 0.2);
+            border: 1px solid #0066cc;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .splunk-links h3 {
+            color: #66ccff;
+            margin-bottom: 15px;
+        }
+
+        .splunk-links a {
+            color: #66ccff;
+            text-decoration: none;
+            display: block;
+            margin: 5px 0;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .splunk-links a:hover {
+            background: rgba(102, 204, 255, 0.1);
+        }
+
+        .results-summary {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 20px 0;
+        }
+
+        .results-summary h2 {
+            color: #00ff88;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .final-score {
+            font-size: 3rem;
+            color: #00ff88;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .performance-badge {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        .badge-excellent {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            border: 1px solid #00ff88;
+        }
+
+        .badge-good {
+            background: rgba(255, 165, 0, 0.2);
+            color: #ffaa44;
+            border: 1px solid #ffaa44;
+        }
+
+        .badge-needs-improvement {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff4444;
+            border: 1px solid #ff4444;
+        }
+
+        @media (max-width: 768px) {
+            .scenarios-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .score-board {
+                position: relative;
+                margin: 20px auto;
+                text-align: center;
+            }
+
+            .scenario-image {
+                height: 200px;
+            }
+
+            .scenario-content {
+                padding: 20px;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .pulse {
+            animation: pulse 0.5s;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="score-board">
+            <div>Current Score</div>
+            <div class="score" id="currentScore">100</div>
+        </div>
+
+        <!-- Welcome Section -->
+        <section id="welcomeSection">
+            <div class="header">
+                <h1>🛡️ SOC Analyst Training Platform</h1>
+                <p class="subtitle">Master cybersecurity through hands-on scenario analysis</p>
+            </div>
+
+            <div class="welcome-section">
+                <h2>Welcome, Future SOC Analysts! 👋</h2>
+                <p>Step into the shoes of Alice, our cybersecurity analyst, as she tackles real-world security incidents. You'll investigate two critical scenarios that will test your analytical skills and teach you essential SOC techniques.</p>
+                
+                <div class="splunk-links">
+                    <h3>🔍 Your Investigation Tools</h3>
+                    <p><strong>Primary Server:</strong></p>
+                    <p>Username: <strong>user001-splk</strong> | Password: <strong>Splunk.5</strong></p>
+                    <a href="https://gettingstarted.splunk.show/en-US/app/search/search" target="_blank">🔗 Splunk Primary Server</a>
+                    <br><br>
+                    <p><strong>Backup Servers:</strong></p>
+                    <p>Username & Password: <strong>student1</strong></p>
+                    <a href="https://splunk.samsclass.info/en-US/app/search/search" target="_blank">🔗 Splunk Backup Server 1</a>
+                    <a href="https://splunk2.samsclass.info/en-US/app/search/search" target="_blank">🔗 Splunk Backup Server 2</a>
+                </div>
+
+                <p><strong>Scoring System:</strong></p>
+                <ul style="margin: 15px 0 15px 30px; color: #c0c0c0;">
+                    <li>Start with <span style="color: #00ff88;">100 points</span></li>
+                    <li>Correct answer: <span style="color: #00ff88;">+20 points</span></li>
+                    <li>Incorrect answer: <span style="color: #ff4444;">-2 points</span></li>
+                </ul>
+            </div>
+
+            <div class="scenarios-grid">
+                <div class="scenario-card" onclick="selectScenario('defacement')">
+                    <img src="defacement.png" alt="Website Defacement Scenario" class="scenario-image">
+                    <div class="scenario-content">
+                        <div class="scenario-title">
+                            <span class="scenario-icon">🌐</span>
+                            Website Defacement Investigation
+                        </div>
+                        <div class="difficulty-badge difficulty-high">High Priority</div>
+                        <div class="scenario-description">
+                            Investigate a sophisticated attack by the Po1s0n1vy APT group who have targeted Wayne Enterprises' CEO's personal blog. Use your web security analysis skills to uncover their methods and infrastructure.
+                        </div>
+                        <p><strong>Skills Focus:</strong> Web application security, threat intelligence, log analysis</p>
+                    </div>
+                </div>
+
+                <div class="scenario-card" onclick="selectScenario('ransomware')">
+                    <img src="ransomware.png" alt="Ransomware Scenario" class="scenario-image">
+                    <div class="scenario-content">
+                        <div class="scenario-title">
+                            <span class="scenario-icon">🦠</span>
+                            Ransomware Incident Response
+                        </div>
+                        <div class="difficulty-badge difficulty-critical">Critical</div>
+                        <div class="scenario-description">
+                            Help Alice investigate a Cerber ransomware infection that started with a seemingly innocent USB drive found in the parking lot. Analyze the attack chain and learn malware analysis techniques.
+                        </div>
+                        <p><strong>Skills Focus:</strong> Malware analysis, incident response, forensics</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scenario Introduction -->
+        <section id="scenarioIntro" class="hidden">
+            <button class="btn btn-secondary" onclick="goBack()">← Back to Scenarios</button>
+            <div id="introContent"></div>
+            <div style="text-align: center; margin: 30px 0;">
+                <button class="btn" onclick="startQuestions()">🕵️ Start Investigation</button>
+            </div>
+        </section>
+
+        <!-- Questions Section -->
+        <section id="questionsSection" class="hidden">
+            <button class="btn btn-secondary" onclick="goToIntro()">← Back to Briefing</button>
+            <div id="questionContent"></div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="hidden">
+            <div class="results-summary">
+                <h2>🎉 Investigation Complete!</h2>
+                <div class="final-score" id="finalScore">100</div>
+                <div id="performanceBadge"></div>
+                <div id="summaryStats"></div>
+                <div style="margin-top: 30px;">
+                    <button class="btn" onclick="resetToWelcome()">Try Another Scenario</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Application state
+        let currentScore = 100;
+        let currentScenario = null;
+        let currentQuestionIndex = 0;
+        let answeredQuestions = [];
+        let correctAnswers = 0;
+        let incorrectAnswers = 0;
+
+        // Scenario data
+        const scenarios = {
+            defacement: {
+                title: "Website Defacement Investigation",
+                image: "defacement.png",
+                intro: `Today is Alice's first day at the Wayne Enterprises' Security Operations Center. Lucius sits Alice down and gives her first assignment: A memo from Gotham City Police Department (GCPD). 
+
+Apparently GCPD has found evidence online (http://pastebin.com/Gw6dWjS9) that the website www.imreallynotbatman.com hosted on Wayne Enterprises' IP address space has been compromised. 
+
+The group has multiple objectives... but a key aspect of their modus operandi is to deface websites in order to embarrass their victim. Lucius has asked Alice to determine if www.imreallynotbatman.com. (the personal blog of Wayne Corporations CEO) was really compromised.`,
+                questions: [
+                    { id: "101", question: "What is the likely IPv4 address of someone from the Po1s0n1vy group scanning imreallynotbatman.com for web application vulnerabilities?", answer: "40.80.148.42" },
+                    { id: "102", question: "What company created the web vulnerability scanner used by Po1s0n1vy? Type the company name.", answer: "Acunetix" },
+                    { id: "103", question: "What content management system is imreallynotbatman.com likely using?", answer: "joomla" },
+                    { id: "104", question: "What is the name of the file that defaced the imreallynotbatman.com website? Please submit only the name of the file with extension?", answer: "poisonivy-is-coming-for-you-batman.jpeg" },
+                    { id: "105", question: "This attack used dynamic DNS to resolve to the malicious IP. What fully qualified domain name (FQDN) is associated with this attack?", answer: "prankglassinebracket.jumpingcrab.com" },
+                    { id: "106", question: "What IPv4 address has Po1s0n1vy tied to domains that are pre-staged to attack Wayne Enterprises?", answer: "23.22.63.114" },
+                    { id: "108", question: "What IPv4 address is likely attempting a brute force password attack against imreallynotbatman.com?", answer: "23.22.63.114" },
+                    { id: "109", question: "What is the name of the executable uploaded by Po1s0n1vy? (For example, \"notepad.exe\" or \"favicon.ico\")", answer: "3791.exe" },
+                    { id: "110", question: "What is the MD5 hash of the executable uploaded?", answer: "AAE3F5A29935E6ABCC2C2754D12A9AF0" },
+                    { id: "111", question: "GCPD reported that common TTPs (Tactics, Techniques, Procedures) for the Po1s0n1vy APT group, if initial compromise fails, is to send a spear phishing email with custom malware attached to their intended target. This malware is usually connected to Po1s0n1vys initial attack infrastructure. Using research techniques, provide the SHA256 hash of this malware.", answer: "9709473ab351387aab9e816eff3910b9f28a7a70202e250ed46dba8f820f34a8" },
+                    { id: "112", question: "What special hex code is associated with the customized malware discussed in question 111?", answer: "53 74 65 76 65 20 42 72 61 6e 74 27 73 20 42 65 61 72 64 20 69 73 20 61 20 70 6f 77 65 72 66 75 6c 20 74 68 69 6e 67 2e 20 46 69 6e 64 20 74 68 69 73 20 6d 65 73 73 61 67 65 20 61 6e 64 20 61 73 6b 20 68 69 6d 20 74 6f 20 62 75 79 20 79 6f 75 20 61 20 62 65 65 72 21 21 21" },
+                    { id: "114", question: "What was the first brute force password used?", answer: "12345678" },
+                    { id: "115", question: "One of the passwords in the brute force attack is James Brodsky's favorite Coldplay song. We are looking for a six character word on this one. Which is it?", answer: "yellow" },
+                    { id: "116", question: "What was the correct password for admin access to the content management system running \"imreallynotbatman.com\"?", answer: "batman" },
+                    { id: "117", question: "What was the average password length used in the password brute forcing attempt?", answer: "6" },
+                    { id: "118", question: "How many seconds elapsed between the time the brute force password scan identified the correct password and the compromised login?", answer: "92.17" },
+                    { id: "119", question: "How many unique passwords were attempted in the brute force attempt?", answer: "412" }
+                ]
+            },
+            ransomware: {
+                title: "Ransomware Incident Response",
+                image: "ransomware.png",
+                intro: `After the excitement of yesterday, Alice has started to settle into her new job. Sadly, she realizes her new colleagues may not be the crack cybersecurity team that she was led to believe before she joined. 
+
+Looking through her incident ticketing queue she notices a "critical" ticket that was never addressed. Shaking her head, she begins to investigate. 
+
+Apparently on August 24th Bob Smith (using a Windows 10 workstation named we8105desk) came back to his desk after working-out and found his speakers blaring, his desktop image changed and his files inaccessible.
+
+Alice has seen this before... ransomware. After a quick conversation with Bob, Alice determines that Bob found a USB drive in the parking lot earlier in the day, plugged it into his desktop, and opened up a word document on the USB drive called "Miranda_Tate_unveiled.dotm". With a resigned sigh she begins to dig into the problem...`,
+                questions: [
+                    { id: "200", question: "What was the most likely IPv4 address of we8105desk on 24AUG2016?", answer: "192.168.250.100" },
+                    { id: "201", question: "Amongst the Suricata signatures that detected the Cerber malware, which one alerted the fewest number of times? Submit ONLY the signature ID value as the answer.", answer: "2816763" },
+                    { id: "202", question: "What fully qualified domain name (FQDN) does the Cerber ransomware attempt to direct the user to at the end of its encryption phase?", answer: "cerberhhyed5frqa.xmfir0.win" },
+                    { id: "203", question: "What was the first suspicious domain visited by we8105desk on 24AUG2016?", answer: "solidaritedeproximite.org" },
+                    { id: "204", question: "During the initial Cerber infection a VB script is run. The entire script from this execution, pre-pended by the name of the launching .exe, can be found in a field in Splunk. What is the length of the value of this field?", answer: "4490" },
+                    { id: "205", question: "What is the name of the USB key inserted by Bob Smith?", answer: "MIRANDA_PRI" },
+                    { id: "206", question: "Bob Smith's workstation (we8105desk) was connected to a file server during the ransomware outbreak. What is the IPv4 address of the file server?", answer: "192.168.250.20" },
+                    { id: "207", question: "How many distinct PDFs did the ransomware encrypt on the remote file server?", answer: "257" },
+                    { id: "208", question: "The VBscript found in question 204 launches 121214.tmp. What is the ParentProcessId of this initial launch?", answer: "3968" },
+                    { id: "209", question: "The Cerber ransomware encrypts files located in Bob Smith's Windows profile. How many .txt files does it encrypt?", answer: "406" },
+                    { id: "210", question: "The malware downloads a file that contains the Cerber ransomware cryptor code. What is the name of that file?", answer: "mhtr.jpg" },
+                    { id: "211", question: "Now that you know the name of the ransomware's encryptor file, what obfuscation technique does it likely use?", answer: "Steganography" }
+                ]
+            }
+        };
+
+        // Utility functions
+        function updateScore() {
+            document.getElementById('currentScore').textContent = currentScore;
+            document.getElementById('currentScore').parentElement.classList.add('pulse');
+            setTimeout(() => {
+                document.getElementById('currentScore').parentElement.classList.remove('pulse');
+            }, 500);
+        }
+
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            // Show target section
+            document.getElementById(sectionId).classList.remove('hidden');
+        }
+
+        function selectScenario(scenarioType) {
+            currentScenario = scenarioType;
+            currentQuestionIndex = 0;
+            answeredQuestions = [];
+            
+            const scenario = scenarios[scenarioType];
+            document.getElementById('introContent').innerHTML = `
+                <div class="scenario-intro">
+                    <img src="${scenario.image}" alt="${scenario.title}" style="width: 100%; max-width: 800px; height: auto; border-radius: 10px; margin: 0 auto 20px auto; display: block; box-shadow: 0 5px 15px rgba(0, 255, 136, 0.2);">
+                    <h2>${scenario.title}</h2>
+                    <p>${scenario.intro.replace(/\n\n/g, '</p><p>')}</p>
+                </div>
+                <div class="splunk-links">
+                    <h3>🔍 Investigation Tools</h3>
+                    <p><strong>Primary Server:</strong></p>
+                    <p>Username: <strong>user001-splk</strong> | Password: <strong>Splunk.5</strong></p>
+                    <a href="https://gettingstarted.splunk.show/en-US/app/search/search" target="_blank">🔗 Splunk Primary Server</a>
+                    <br><br>
+                    <p><strong>Backup Servers:</strong> Username/Password: <strong>student1</strong></p>
+                    <a href="https://splunk.samsclass.info/en-US/app/search/search" target="_blank">🔗 Backup Server 1</a>
+                    <a href="https://splunk2.samsclass.info/en-US/app/search/search" target="_blank">🔗 Backup Server 2</a>
+                </div>
+            `;
+            showSection('scenarioIntro');
+        }
+
+        function goBack() {
+            showSection('welcomeSection');
+        }
+
+        function goToIntro() {
+            showSection('scenarioIntro');
+        }
+
+        function startQuestions() {
+            showSection('questionsSection');
+            displayCurrentQuestion();
+        }
+
+        function displayCurrentQuestion() {
+            const scenario = scenarios[currentScenario];
+            const question = scenario.questions[currentQuestionIndex];
+            const totalQuestions = scenario.questions.length;
+            
+            document.getElementById('questionContent').innerHTML = `
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">Question ${question.id}</div>
+                        <div class="question-progress">${currentQuestionIndex + 1} of ${totalQuestions}</div>
+                    </div>
+                    <div class="question-text">${question.question}</div>
+                    <input type="text" class="answer-input" id="answerInput" placeholder="Enter your answer here..." onkeypress="handleEnterKey(event)">
+                    <div id="answerFeedback"></div>
+                    <div class="navigation-buttons">
+                        <button class="btn" onclick="submitAnswer()">Submit Answer</button>
+                        ${currentQuestionIndex > 0 ? '<button class="btn btn-secondary" onclick="previousQuestion()">← Previous</button>' : ''}
+                        ${currentQuestionIndex < totalQuestions - 1 ? '<button class="btn btn-secondary" onclick="nextQuestion()">Next →</button>' : ''}
+                        ${currentQuestionIndex === totalQuestions - 1 ? '<button class="btn" onclick="finishScenario()">🏁 Finish Investigation</button>' : ''}
+                    </div>
+                </div>
+                <div class="splunk-links">
+                    <h3>💡 Need help? Use your investigation tools:</h3>
+                    <p><strong>Primary:</strong> Username: <strong>user001-splk</strong> | Password: <strong>Splunk.5</strong></p>
+                    <a href="https://gettingstarted.splunk.show/en-US/app/search/search" target="_blank">🔗 Splunk Primary Server</a>
+                    <br>
+                    <p><small><strong>Backup:</strong> Username/Password: <strong>student1</strong></small></p>
+                    <a href="https://splunk.samsclass.info/en-US/app/search/search" target="_blank"><small>🔗 Backup Server 1</small></a>
+                    <a href="https://splunk2.samsclass.info/en-US/app/search/search" target="_blank"><small>🔗 Backup Server 2</small></a>
+                </div>
+            `;
+            
+            // Check if this question was already answered correctly
+            const previousAnswer = answeredQuestions.find(a => 
+                a.questionId === question.id && a.isCorrect
+            );
+            
+            if (previousAnswer) {
+                // Show previous correct answer
+                document.getElementById('answerInput').value = previousAnswer.userAnswer;
+                document.getElementById('answerInput').disabled = true;
+                document.querySelector('button[onclick="submitAnswer()"]').disabled = true;
+                
+                document.getElementById('answerFeedback').innerHTML = `
+                    <div class="answer-feedback feedback-correct">
+                        ✅ Excellent work! That's correct.
+                    </div>
+                `;
+            } else {
+                // Check for previous incorrect attempt
+                const lastAttempt = answeredQuestions.find(a => a.questionId === question.id);
+                if (lastAttempt && !lastAttempt.isCorrect) {
+                    document.getElementById('answerInput').value = lastAttempt.userAnswer;
+                }
+                
+                // Focus on input field
+                setTimeout(() => {
+                    document.getElementById('answerInput').focus();
+                }, 100);
+            }
+        }
+
+        function handleEnterKey(event) {
+            if (event.key === 'Enter') {
+                submitAnswer();
+            }
+        }
+
+        function submitAnswer() {
+            const userAnswer = document.getElementById('answerInput').value.trim();
+            if (!userAnswer) return;
+            
+            const scenario = scenarios[currentScenario];
+            const question = scenario.questions[currentQuestionIndex];
+            const correctAnswer = question.answer.toLowerCase();
+            const userAnswerLower = userAnswer.toLowerCase();
+            
+            const feedbackDiv = document.getElementById('answerFeedback');
+            
+            if (userAnswerLower === correctAnswer) {
+                // Correct answer
+                currentScore += 20;
+                correctAnswers++;
+                feedbackDiv.innerHTML = `
+                    <div class="answer-feedback feedback-correct">
+                        ✅ Excellent work! That's correct. (+20 points)
+                    </div>
+                `;
+                
+                // Update question status
+                const existingAnswerIndex = answeredQuestions.findIndex(a => a.questionId === question.id);
+                if (existingAnswerIndex >= 0) {
+                    answeredQuestions[existingAnswerIndex] = {
+                        questionId: question.id,
+                        userAnswer: userAnswer,
+                        correctAnswer: question.answer,
+                        isCorrect: true
+                    };
+                } else {
+                    answeredQuestions.push({
+                        questionId: question.id,
+                        userAnswer: userAnswer,
+                        correctAnswer: question.answer,
+                        isCorrect: true
+                    });
+                }
+                
+                // Disable input after correct answer
+                document.getElementById('answerInput').disabled = true;
+                document.querySelector('button[onclick="submitAnswer()"]').disabled = true;
+                
+            } else {
+                // Incorrect answer - allow re-attempts
+                currentScore -= 2;
+                incorrectAnswers++;
+                feedbackDiv.innerHTML = `
+                    <div class="answer-feedback feedback-incorrect">
+                        ❌ Not quite right. Try again! (-2 points)
+                    </div>
+                `;
+                
+                // Update question status for incorrect attempts
+                const existingAnswerIndex = answeredQuestions.findIndex(a => a.questionId === question.id);
+                if (existingAnswerIndex >= 0) {
+                    answeredQuestions[existingAnswerIndex] = {
+                        questionId: question.id,
+                        userAnswer: userAnswer,
+                        correctAnswer: question.answer,
+                        isCorrect: false
+                    };
+                } else {
+                    answeredQuestions.push({
+                        questionId: question.id,
+                        userAnswer: userAnswer,
+                        correctAnswer: question.answer,
+                        isCorrect: false
+                    });
+                }
+                
+                // Clear input for retry
+                document.getElementById('answerInput').value = '';
+                document.getElementById('answerInput').focus();
+            }
+            
+            updateScore();
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < scenarios[currentScenario].questions.length - 1) {
+                currentQuestionIndex++;
+                displayCurrentQuestion();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayCurrentQuestion();
+            }
+        }
+
+        function finishScenario() {
+            displayResults();
+            showSection('resultsSection');
+        }
+
+        function displayResults() {
+            const totalQuestions = scenarios[currentScenario].questions.length;
+            const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+            
+            document.getElementById('finalScore').textContent = currentScore;
+            
+            // Performance badge
+            let badgeClass, badgeText;
+            if (percentage >= 80) {
+                badgeClass = 'badge-excellent';
+                badgeText = '🏆 Excellent SOC Analyst!';
+            } else if (percentage >= 60) {
+                badgeClass = 'badge-good';
+                badgeText = '👍 Good Investigation Skills';
+            } else {
+                badgeClass = 'badge-needs-improvement';
+                badgeText = '📚 Keep Learning & Practicing';
+            }
+            
+            document.getElementById('performanceBadge').innerHTML = `
+                <div class="performance-badge ${badgeClass}">${badgeText}</div>
+            `;
+            
+            // Summary stats
+            document.getElementById('summaryStats').innerHTML = `
+                <div style="margin: 20px 0; color: #c0c0c0;">
+                    <p><strong>Scenario:</strong> ${scenarios[currentScenario].title}</p>
+                    <p><strong>Questions Answered:</strong> ${totalQuestions}</p>
+                    <p><strong>Correct Answers:</strong> <span style="color: #00ff88;">${correctAnswers}</span></p>
+                    <p><strong>Incorrect Answers:</strong> <span style="color: #ff4444;">${incorrectAnswers}</span></p>
+                    <p><strong>Accuracy:</strong> ${percentage}%</p>
+                </div>
+            `;
+        }
+
+        function resetToWelcome() {
+            // Reset all state
+            currentScore = 100;
+            currentScenario = null;
+            currentQuestionIndex = 0;
+            answeredQuestions = [];
+            correctAnswers = 0;
+            incorrectAnswers = 0;
+            
+            updateScore();
+            showSection('welcomeSection');
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('welcomeSection');
+        });
+    </script>
+</body>
+</html>

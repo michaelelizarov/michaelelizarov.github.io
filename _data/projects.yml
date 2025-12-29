@@ -1,0 +1,45 @@
+# Projects Data File
+# Each project includes: name, description, url, language, topics, and optionally: featured, image, live_demo
+
+- name: APT Intelligence Dashboard
+  description: Real-time threat intelligence dashboard aggregating 864+ APT actors from MISP Galaxy, MITRE ATT&CK, APTnotes, and more. Features interactive world map, chronological timeline, detailed actor dossiers, and 689+ linked intelligence reports.
+  url: https://github.com/michaelelizarov/apt-intelligence-dashboard
+  language: JavaScript
+  topics:
+    - threat-intelligence
+    - apt-groups
+    - mitre-attack
+  featured: true
+  live_demo: /apt-intelligence-dashboard/
+
+- name: SSH Credential Sniffer
+  description: Security research documenting 7 different techniques for intercepting SSH authentication credentials on Linux systems. Covers Patched OpenSSH, LD_PRELOAD hooks, eBPF/bpftrace, PAM modules, ptrace, and strace methods with detection guidance for blue teams.
+  url: https://github.com/michaelelizarov/ssh-credential-sniffer
+  language: Shell
+  topics:
+    - red-team
+    - ssh-security
+    - credential-harvesting
+  featured: true
+
+- name: LOTL Detection POC
+  description: Proof-of-concept detection framework for Living Off The Land (LOTL) attacks. Detects malicious abuse of legitimate system binaries (LOLBins) like PowerShell, WMI, certutil, and other native tools commonly used by attackers to evade security controls.
+  url: https://github.com/michaelelizarov/lotl-detection-poc
+  language: Python
+  topics:
+    - detection-engineering
+    - lolbins
+    - threat-hunting
+  featured: true
+
+- name: Deep Reconnaissance Automation Tool
+  description: Production-ready Python security reconnaissance framework that automates comprehensive security assessments using 40+ industry-standard tools. Features web-based GUI, parallel processing, and professional reporting with JSON/HTML outputs.
+  url: https://github.com/michaelelizarov/deep-recon-tool
+  language: Python
+  topics:
+    - security
+    - reconnaissance
+    - automation
+  featured: true
+  image: /assets/images/automation-tool.png
+
